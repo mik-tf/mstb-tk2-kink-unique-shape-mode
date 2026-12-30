@@ -2,7 +2,7 @@
 title: "Why a Coupled Kink Always Keeps One Sector B Internal Mode"
 description: "An accessible introduction to an exact theorem proving that across every coupling sigma in (0, 1), the two-component MSTB kink TK2 supports a unique, simple, strictly positive discrete Sector B shape mode below its radiation threshold."
 author: "Michaël Perreault"
-date: "2026-12-30"
+date: "2026-12-29"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -26,7 +26,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** MSTB model, two-component kink, Sector B shape mode, Pöschl-Teller potential, Schur complement, Lean 4.
 
-*Version 1.0, 2026-12-30. Companion introduction to the research paper. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-29. DOI: [10.5281/zenodo.25798681](https://doi.org/10.5281/zenodo.25798681). Companion introduction to the research paper. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Kinks with two fields and why internal modes matter {#sec.intro}
 

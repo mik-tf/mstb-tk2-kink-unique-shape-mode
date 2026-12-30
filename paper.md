@@ -2,7 +2,7 @@
 title: "Universal Existence, Simplicity, and Uniqueness of the MSTB Two-Component Kink Shape Mode"
 description: "We prove analytically that for every coupling sigma in (0, 1) in the 1+1D MSTB scalar field theory, the linearized Sector B Hessian around the two-component kink TK2 has essential spectrum [sigma^2, infinity) and a unique, simple, strictly positive discrete shape mode E_1(sigma) in (0, sigma^2), backed by SymPy, Lean 4.36.0, and 40-digit benchmarks."
 author: "Michaël Perreault"
-date: "2026-12-30"
+date: "2026-12-29"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -31,7 +31,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 81T10, 35Q51, 34L40, 47A75, 81Q10.
 
-*Version 1.0, 2026-12-30. Research paper. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-29. DOI: [10.5281/zenodo.25798681](https://doi.org/10.5281/zenodo.25798681). Research paper. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -344,7 +344,7 @@ Two scope boundaries apply to Theorem 1.1. First, the result governs the lineari
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/mstb-tk2-kink-unique-shape-mode; the archived DOI is added in version 1.0.1. All verification scripts, Lean 4 proofs, figure generators, and archived outputs live in `code/`, `lean/`, `figures/`, and `results/`. Run `python3 -B code/verify_mstb_tk2.py --self-test` (exact SymPy + 6/6 sabotage rejections), `python3 -B code/verify_mstb_tk2.py --all` (40-digit Taylor-Plücker benchmark sweep), `lake build && lake env leanchecker MstbTk2 && lake env lean AxiomsCheck.lean` inside `lean/` (Lean 4.36.0 kernel check), or `bash verify.sh` (full suite and `results/SHA256SUMS` digest check).
+The code and data are archived at https://github.com/mik-tf/mstb-tk2-kink-unique-shape-mode (DOI: 10.5281/zenodo.25798681). All verification scripts, Lean 4 proofs, figure generators, and archived outputs live in `code/`, `lean/`, `figures/`, and `results/`. Run `python3 -B code/verify_mstb_tk2.py --self-test` (exact SymPy + 6/6 sabotage rejections), `python3 -B code/verify_mstb_tk2.py --all` (40-digit Taylor-Plücker benchmark sweep), `lake build && lake env leanchecker MstbTk2 && lake env lean AxiomsCheck.lean` inside `lean/` (Lean 4.36.0 kernel check), or `bash verify.sh` (full suite and `results/SHA256SUMS` digest check).
 
 # Acknowledgements {#sec.ack .unnumbered}
 

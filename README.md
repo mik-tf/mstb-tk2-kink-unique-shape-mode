@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-30.
+Version 1.0.1, 2026-12-29.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798681.svg)](https://doi.org/10.5281/zenodo.25798681)
 
 The analytic proof in `paper.md` (Sections 2 and 3) alone establishes that for every coupling $\sigma \in (0, 1)$ in the $1+1$D MSTB scalar field theory, the linearized Sector B Hessian around the two-component kink $\mathrm{TK2}$ has essential spectrum $[\sigma^2, \infty)$ and admits a unique, simple, strictly positive discrete shape mode $E_1(\sigma) \in (0, \sigma^2)$. Supporting artifacts (see Section 4.2 of `paper.md` for scope limits, including the `Int` polynomial-ring formulation of `schur_completion_cleared_identity` and external definite-integral interpretation of polynomial moments) provide exact SymPy algebraic/differential checks, 6/6 single-target sabotage controls, a standalone zero-sorry Lean 4.36.0 algebraic and planar codimension-1 kernel (with functional-analytic bridges proved on paper), and 40-digit Taylor-Plücker sample benchmarks.
 

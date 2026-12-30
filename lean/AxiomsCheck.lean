@@ -1,0 +1,12 @@
+import MstbTk2
+
+#print axioms MstbTk2.trial_quadratic_form_neg
+#print axioms MstbTk2.coupling_cancellation_exact
+#print axioms MstbTk2.trial_integral_coefficients_exact
+#print axioms MstbTk2.schur_odd_channel_pos
+#print axioms MstbTk2.schur_effective_potential_gt_neg6
+#print axioms MstbTk2.schur_completion_cleared_identity
+#print axioms MstbTk2.positivity_strict
+#print axioms MstbTk2.codimension_one_no_2d_negative_subspace
+#print axioms MstbTk2.no_strictly_negative_2d_plane
+#print axioms MstbTk2.unique_simple_shape_mode_assembly

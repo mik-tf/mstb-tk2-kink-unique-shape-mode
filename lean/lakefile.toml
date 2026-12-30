@@ -1,0 +1,5 @@
+name = "mstb_tk2_shape_mode"
+defaultTargets = ["MstbTk2"]
+
+[[lean_lib]]
+name = "MstbTk2"

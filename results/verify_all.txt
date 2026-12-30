@@ -1,0 +1,54 @@
+=== SymPy Exact Algebraic & Differential Verification ===
+1. TK2 Euler-Lagrange residuals: el_phi = 0, el_chi = 0 [PASS]
+2. Sector B Hessian / quadratic-form identity: exact match [PASS]
+3. Trial quadratic form: q(p) = -p_pos*(17*p_pos**2 + p_pos + 70)/105 (< 0 for all p in (0, 1)) [PASS]
+4. Poschl-Teller positivity factorizations (odd t*w, even s*z): exact [PASS]
+5. Odd lower bound (-d_y^2 + 3 - 6*s^2)(s*t) = 2*(s*t) & factorization: exact [PASS]
+6. Darboux intertwining A_2(-d_y^2 - 6*s^2) = (-d_y^2 - 2*s^2)A_2: exact [PASS]
+7. Schur completion: eff(t^2) + 6 = -4/(2*p_pos*t2 - p_pos - 2*t2) (> 0 on [0,1]x(0,1)) [PASS]
+
+=== Paired Single-Target Sabotage Controls (6/6 expected rejections) ===
+  S5/S6_unperturbed_baseline: PASS (residual=1.12e-25)
+  S1_bad_tk2_profile: REJECTED as expected (TK2 chi EL violated)
+  S2_bad_trial_coeff: REJECTED as expected (q(p) identity broken)
+  S3_bad_odd_pt_potential: REJECTED as expected (odd Poschl-Teller identity broken)
+  S4_overtight_schur_bound: REJECTED as expected (Schur bound eff=-26/11 < -1)
+  S5_bad_coupling_scale: REJECTED as expected (corrupted coupling residual=0.456)
+  S6_perturbed_kappa_1e-12: REJECTED as expected (perturbed kappa residual=9.301e-13)
+All 6/6 single-target sabotage controls rejected cleanly [PASS]
+=== Adversarial Boundary-Hypothesis Scan ===
+Theorem 1.1 hypotheses: sigma in (0, 1), p = sigma^2 in (0, 1), a = sqrt(1 - p) > 0.
+  [boundary sigma=0.0001] p=1.00000000e-08, q(p)=-6.666667e-09 < 0, eff(0)=399999994.0000 > -4, eff(1)+4=1.000000e-08 > 0, 4/p-1=399999999.0000 > 3 -> PASS
+  [boundary sigma=0.0010] p=1.00000000e-06, q(p)=-6.666667e-07 < 0, eff(0)=3999994.0000 > -4, eff(1)+4=1.000001e-06 > 0, 4/p-1=3999999.0000 > 3 -> PASS
+  [boundary sigma=0.0100] p=1.00000000e-04, q(p)=-6.666676e-05 < 0, eff(0)=39994.0000 > -4, eff(1)+4=1.000050e-04 > 0, 4/p-1=39999.0000 > 3 -> PASS
+  [boundary sigma=0.5000] p=2.50000000e-01, q(p)=-1.697917e-01 < 0, eff(0)=10.0000 > -4, eff(1)+4=2.857143e-01 > 0, 4/p-1=15.0000 > 3 -> PASS
+  [boundary sigma=0.9900] p=9.80100000e-01, q(p)=-8.149787e-01 < 0, eff(0)=-1.9188 > -4, eff(1)+4=1.921953e+00 > 0, 4/p-1=3.0812 > 3 -> PASS
+  [boundary sigma=0.9990] p=9.98001000e-01, q(p)=-8.357555e-01 < 0, eff(0)=-1.9920 > -4, eff(1)+4=1.992020e+00 > 0, 4/p-1=3.0080 > 3 -> PASS
+  [boundary sigma=0.9999] p=9.99800010e-01, q(p)=-8.378610e-01 < 0, eff(0)=-1.9992 > -4, eff(1)+4=1.999200e+00 > 0, 4/p-1=3.0008 > 3 -> PASS
+  [endpoint sigma=0 excluded] p=0 removes anisotropy sigma^2*chi^2/2 (verified V_chi = 2*(phi^2+chi^2-1)*chi) and collapses threshold sigma^2=0
+  [endpoint sigma=1 excluded] verified a=sqrt(1-sigma^2)=0 collapses chi_0=0 to TK1 kink (no Sector B coupling)
+STATUS: PASS (all hypothesis boundaries and exclusion identities verified)
+
+=== High-Precision Taylor-Plucker Shooting Benchmarks (y_max = 52 vs 60, h = 0.25, deg = 66, dps = 70) ===
+sigma=0.10: kappa=0.003380110119151725865226191916659196572150 [guard=0.003380110119151725865226191916659196572149867520] (y52_vs_y60=2.31e-44, res=6.22e-70), E1=0.009999885748555824081055742468162191498534 [guard=0.009999885748555824081055742468162191498534306588], p-E1=1.1425144417591894426e-7, (p-E1)/(p^3/9)=1.028262998
+sigma=0.20: kappa=0.01410555444042258929164251295002947459705 [guard=0.01410555444042258929164251295002947459705259650] (y52_vs_y60=4.45e-45, res=5.33e-70), E1=0.03999204133335713098295527089645681990288 [guard=0.03999204133335713098295527089645681990288271679], p-E1=7.9586666428690170447e-6, (p-E1)/(p^3/9)=1.119187497
+sigma=0.30: kappa=0.03412276488044156007693676309163374616443 [guard=0.03412276488044156007693676309163374616442783772] (y52_vs_y60=4.3e-46, res=7.58e-72), E1=0.08989520732252226936758055503425412656521 [guard=0.08989520732252226936758055503425412656520770545], p-E1=0.00010479267747773063242, (p-E1)/(p^3/9)=1.293736759
+sigma=0.40: kappa=0.06739322835559712395510031838206641060482 [guard=0.06739322835559712395510031838206641060481611508] (y52_vs_y60=1.17e-47, res=2.7e-71), E1=0.1592733044434896543634960016633073014175 [guard=0.1592733044434896543634960016633073014175401185], p-E1=0.0007266955565103456365, (p-E1)/(p^3/9)=1.596743166
+sigma=0.50: kappa=0.1212306593017225876726050166126897407746 [guard=0.1212306593017225876726050166126897407746384776] (y52_vs_y60=4.01e-50, res=3.13e-71), E1=0.2463257818113174156578732788167056322978 [guard=0.2463257818113174156578732788167056322977969635], p-E1=0.0036742181886825843421, (p-E1)/(p^3/9)=2.116349677
+sigma=0.60: kappa=0.2083176535166947969836794960419446653259 [guard=0.2083176535166947969836794960419446653258912893] (y52_vs_y60=4.53e-54, res=1.75e-71), E1=0.3443773518839873865179243890550278171749 [guard=0.3443773518839873865179243890550278171748532706], p-E1=0.015622648116012613482, (p-E1)/(p^3/9)=3.013628109
+sigma=0.70: kappa=0.3467374796457497481736249918423950057846 [guard=0.3467374796457497481736249918423950057846022966] (y52_vs_y60=2.52e-60, res=3.41e-71), E1=0.4310888289023675067539981264559418967557 [guard=0.4310888289023675067539981264559418967556900304], p-E1=0.058911171097632493246, (p-E1)/(p^3/9)=4.50663023
+sigma=0.80: kappa=0.5465677858501304544038347638574439625621 [guard=0.5465677858501304544038347638574439625620772953] (y52_vs_y60=2.32e-69, res=3.77e-72), E1=0.4488087395013669986740373028608044907522 [guard=0.4488087395013669986740373028608044907522170909], p-E1=0.19119126049863300133, (p-E1)/(p^3/9)=6.564031008
+sigma=0.90: kappa=0.7810170858797029717764933452976439829121 [guard=0.7810170858797029717764933452976439829120558129] (y52_vs_y60=0 (unresolved at 70-digit working precision), res=1.27e-71), E1=0.3159099723668211050171625233852127190723 [guard=0.3159099723668211050171625233852127190722525565], p-E1=0.49409002763317889498, (p-E1)/(p^3/9)=8.367458003
+sigma=0.95: kappa=0.8948596017356729734289915868471101522339 [guard=0.8948596017356729734289915868471101522338922671] (y52_vs_y60=0 (unresolved at 70-digit working precision), res=1.35e-71), E1=0.1798017295962791582472361328447038612828 [guard=0.1798017295962791582472361328447038612828467887], p-E1=0.72269827040372084175, (p-E1)/(p^3/9)=8.848260356
+
+=== Independent Step / Order / Domain / Precision Convergence Check (dps = 78, y_max = 64, h = 0.20, deg = 74) ===
+  sigma=0.10: |k_ref - k60|=7.17e-49, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.003380110119151725865226191916659196572149867520, res_ref=1.99e-77
+  sigma=0.20: |k_ref - k60|=3.28e-51, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.01410555444042258929164251295002947459705259650, res_ref=8.77e-79
+  sigma=0.30: |k_ref - k60|=2.08e-51, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.03412276488044156007693676309163374616442783772, res_ref=1.38e-78
+  sigma=0.40: |k_ref - k60|=3.14e-53, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.06739322835559712395510031838206641060481611508, res_ref=1.51e-79
+  sigma=0.50: |k_ref - k60|=6.0e-51, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.1212306593017225876726050166126897407746384776, res_ref=0.0
+  sigma=0.60: |k_ref - k60|=3.6e-51, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.2083176535166947969836794960419446653258912893, res_ref=3.49e-79
+  sigma=0.70: |k_ref - k60|=5.56e-52, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.3467374796457497481736249918423950057846022966, res_ref=1.6e-79
+  sigma=0.80: |k_ref - k60|=2.96e-52, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.5465677858501304544038347638574439625620772953, res_ref=1.76e-79
+  sigma=0.90: |k_ref - k60|=9.0e-52, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.7810170858797029717764933452976439829120558129, res_ref=7.98e-80
+  sigma=0.95: |k_ref - k60|=7.55e-52, 40-sig-digit kappa & E1 match=PASS, k_ref_guard=0.8948596017356729734289915868471101522338922671, res_ref=5.02e-79

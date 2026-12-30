@@ -1,0 +1,10 @@
+'MstbTk2.trial_quadratic_form_neg' does not depend on any axioms
+'MstbTk2.coupling_cancellation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MstbTk2.trial_integral_coefficients_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MstbTk2.schur_odd_channel_pos' does not depend on any axioms
+'MstbTk2.schur_effective_potential_gt_neg6' does not depend on any axioms
+'MstbTk2.schur_completion_cleared_identity' depends on axioms: [propext, Quot.sound]
+'MstbTk2.positivity_strict' does not depend on any axioms
+'MstbTk2.codimension_one_no_2d_negative_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MstbTk2.no_strictly_negative_2d_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MstbTk2.unique_simple_shape_mode_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]

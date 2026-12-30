@@ -1,0 +1,33 @@
+{
+  "title": "Universal Existence, Simplicity, and Uniqueness of the MSTB Two-Component Kink Shape Mode",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/mstb-tk2-kink-unique-shape-mode",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>In the 1+1-dimensional Montonen-Sarker-Trullinger-Bishop (MSTB) two-component scalar field theory with potential V(phi, chi) = (phi^2 + chi^2 - 1)^2/2 + sigma^2 chi^2/2 and coupling sigma in (0, 1), we prove unconditionally that the linearized Hessian around the topological two-component kink TK2 on parity Sector B (delta phi odd, delta chi even, orthogonal to translation) has essential spectrum [sigma^2, infinity) and possesses a unique, simple, strictly positive discrete shape mode E_1(sigma) in (0, sigma^2) for every coupling sigma in (0, 1). The proof combines an explicit threshold variational trial pair whose quadratic form evaluates to q(p) = -p(17p^2 + p + 70)/105 &lt; 0, exact Poschl-Teller positivity factorizations, and a Schur-complement reduction to the n=2 Poschl-Teller operator -d_y^2 - 6 sech^2(y), backed by SymPy algebraic/differential checks with 6/6 sabotage rejections, a zero-sorry Lean 4.36.0 algebraic and planar codimension-1 kernel, and 40-digit Taylor-Plucker sample benchmarks.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "MSTB model",
+    "two-component kink",
+    "shape mode",
+    "Schrodinger operator",
+    "Poschl-Teller factorization",
+    "Schur complement",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

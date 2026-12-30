@@ -1,0 +1,8 @@
+=== SymPy Exact Algebraic & Differential Verification ===
+1. TK2 Euler-Lagrange residuals: el_phi = 0, el_chi = 0 [PASS]
+2. Sector B Hessian / quadratic-form identity: exact match [PASS]
+3. Trial quadratic form: q(p) = -p_pos*(17*p_pos**2 + p_pos + 70)/105 (< 0 for all p in (0, 1)) [PASS]
+4. Poschl-Teller positivity factorizations (odd t*w, even s*z): exact [PASS]
+5. Odd lower bound (-d_y^2 + 3 - 6*s^2)(s*t) = 2*(s*t) & factorization: exact [PASS]
+6. Darboux intertwining A_2(-d_y^2 - 6*s^2) = (-d_y^2 - 2*s^2)A_2: exact [PASS]
+7. Schur completion: eff(t^2) + 6 = -4/(2*p_pos*t2 - p_pos - 2*t2) (> 0 on [0,1]x(0,1)) [PASS]
